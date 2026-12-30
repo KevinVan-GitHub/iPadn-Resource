@@ -1,0 +1,49 @@
+name: Build iPadn Source
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    paths:
+      - "ipadn.toml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      GITHUB_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install altgen
+        run: pip install altgen
+
+      - name: Generate source.json
+        run: |
+          altgen -v -c ipadn.toml -o source.json
+
+      - name: Commit & Push
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add source.json
+
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git commit -m "auto update source.json"
+            git push
+          else
+            echo "No changes to commit"
+          fi
