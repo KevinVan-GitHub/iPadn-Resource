@@ -1,0 +1,19 @@
+[github]
+repo = "mengangs/ipadn"
+
+[source]
+name = "iPadn iOS Source"
+subtitle = "iPadn 自动订阅源"
+description = "从 mengangs/ipadn 公开 Release 自动获取标准版 IPA。公开仓库停留在 v2.3.5。"
+icon_url = "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png"
+
+[app]
+name = "iPadn"
+bundle_identifier = "app.local.iPadn"
+developer_name = "mengangs"
+min_os_version = "16.0"
+
+[versions]
+strip_v_prefix = true
+include_prereleases = false
+asset_pattern = "^iPadn_[0-9]+(?:\\.[0-9]+)*-unsigned\\.ipa$"
